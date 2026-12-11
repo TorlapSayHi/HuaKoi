@@ -17,17 +17,38 @@ We respect your privacy and are committed to protecting your personal and health
 
 ## 2. Health and Fitness Data We Access
 
-With your explicit OAuth 2.0 authorization via **HUAWEI ID**, the Application accesses only the specific read-only scopes you grant from **Huawei Health Service Kit**:
+With your explicit OAuth 2.0 authorization via **HUAWEI ID**, the Application accesses only the specific read-only permissions you grant from **Huawei Health Service Kit**:
 
-| Data Category | Huawei Health Kit Scope | Purpose in HuaKoi |
+### 2.1 Activity Data
+| Permission | Huawei Health Kit Scope / Data Type | Purpose in HuaKoi |
 | --- | --- | --- |
-| **Steps** | `https://www.huawei.com/healthkit/step.read` | Display daily step totals on the Overview dashboard |
+| **Steps** | `https://www.huawei.com/healthkit/step.read` | Display daily step counts and historical step trends on the Overview dashboard |
+| **Distance, Ascent & Altitude** | `https://www.huawei.com/healthkit/distance.read` | Display daily total distance (km) and workout distance, elevation gain, and altitude metrics |
+| **Calories** | `https://www.huawei.com/healthkit/calories.read` | Display daily active calorie expenditure (kcal) and per-workout calories burnt |
+| **Medium- and High-Intensity** | Activity intensity read permission | Display daily moderate-to-vigorous intensity minutes on the Overview dashboard |
+| **Active Hours** | Active hours read permission | Display daily active hours progress to help monitor regular movement |
+| **Daily Activity Summary** | Consolidated daily activity summary | Render daily KPI summary cards efficiently on the Overview dashboard |
+| **Exercise Goals** | Personal exercise goals read permission | Compare daily activity progress against your personal fitness targets |
+| **Sport Achievement** | Personal sport achievements read permission | Display personal fitness milestones and best records on the dashboard |
+
+### 2.2 Activity Records & Location
+| Permission | Huawei Health Kit Scope / Data Type | Purpose in HuaKoi |
+| --- | --- | --- |
+| **Activity Record** | `https://www.huawei.com/healthkit/activity.read` | Display historical workout sessions, durations, calories, distance, and pace splits |
+| **Activity** | Granular exercise activity sample sets | Plot detailed time-series charts (cadence and speed) on the Workout Detail page |
+| **Location** | `https://www.huawei.com/healthkit/location.read` | Render outdoor workout GPS routes on an interactive map |
+| **Sport Ability** | Sport ability read permission | Display personal running and training performance indicators |
+
+### 2.3 Health Data
+| Permission | Huawei Health Kit Scope / Data Type | Purpose in HuaKoi |
+| --- | --- | --- |
 | **Heart Rate** | `https://www.huawei.com/healthkit/heartrate.read` | Display 24-hour heart rate timelines, min/max/average/latest BPM, and workout heart rate charts |
-| **Sleep** | `https://www.huawei.com/healthkit/sleep.read` | Display overnight sleep duration and sleep stage breakdowns (Deep, Light, REM, Awake) |
-| **Workouts & Activity** | `https://www.huawei.com/healthkit/activity.read` | Display recent workouts, workout summaries, pace splits, cadence, and speed charts |
-| **Active Calories** | `https://www.huawei.com/healthkit/calories.read` | Display daily and per-workout calorie expenditure |
-| **Distance** | `https://www.huawei.com/healthkit/distance.read` | Display daily distance totals and per-workout distances |
-| **Workout Location (GPS)** | `https://www.huawei.com/healthkit/location.read` | Render outdoor workout GPS routes on an interactive map |
+| **Sleep** | `https://www.huawei.com/healthkit/sleep.read` | Display overnight sleep duration, bedtime/wake time, and sleep stage breakdowns (Deep, Light, REM, Awake) |
+
+### 2.4 Historical Data
+| Permission | Scope / Window | Purpose in HuaKoi |
+| --- | --- | --- |
+| **Reading Historical Data** | Up to **One Year** | Fetch past fitness, workout, heart rate, and sleep records read-only on demand when browsing past dates or reviewing long-term training trends, without storing records in any persistent server database |
 
 The Application does **not** request write permissions and does **not** modify or delete any data stored in your Huawei Health account.
 
