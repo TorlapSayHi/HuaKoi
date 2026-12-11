@@ -1,0 +1,60 @@
+version: '3'
+
+dotenv: ['.env']
+
+tasks:
+  install:backend:
+    dir: backend
+    cmds:
+      - npm install
+
+  install:frontend:
+    dir: frontend
+    cmds:
+      - npm install
+
+  install:
+    desc: Install dependencies for both backend and frontend
+    cmds:
+      - task: install:backend
+      - task: install:frontend
+
+  dev:backend:
+    desc: Run NestJS backend in watch mode
+    dir: backend
+    cmds:
+      - npm run start:dev
+
+  dev:frontend:
+    desc: Run Angular frontend dev server
+    dir: frontend
+    cmds:
+      - npm start
+
+  dev:
+    desc: Run backend and frontend concurrently
+    deps:
+      - dev:backend
+      - dev:frontend
+
+  build:backend:
+    dir: backend
+    cmds:
+      - npm run build
+
+  build:frontend:
+    dir: frontend
+    cmds:
+      - npm run build
+
+  build:
+    desc: Build both backend and frontend for production
+    cmds:
+      - task: build:backend
+      - task: build:frontend
+
+  lint:
+    desc: Run backend linter
+    dir: backend
+    cmds:
+      - npm run lint
